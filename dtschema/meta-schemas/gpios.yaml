@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: BSD-2-Clause
 # Copyright 2018 Linaro Ltd.
-# Copyright 2018 Arm Ltd.
+# Copyright 2018-2026 Arm Ltd.
 %YAML 1.2
 ---
 $id: http://devicetree.org/meta-schemas/gpios.yaml#
@@ -11,6 +11,8 @@ properties:
     $ref: boolean.yaml
   gpio-line-names:
     $ref: string-array.yaml
+  gpio-map:
+    $ref: cell.yaml#/array
   ngpios:
     $ref: cell.yaml#/single
   gpio-ranges:
@@ -24,6 +26,14 @@ patternProperties:
 
 dependentRequired:
   gpio-controller: ['#gpio-cells']
-  '#gpio-cells': [gpio-controller]
+  gpio-map: ['#gpio-cells']
   gpio-ranges: [gpio-controller]
   ngpios: [gpio-controller]
+
+dependentSchemas:
+  '#gpio-cells':
+    anyOf:
+      - required:
+          - gpio-controller
+      - required:
+          - gpio-map
