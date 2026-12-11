@@ -42,7 +42,7 @@ properties:
 
   reg-shift:
     $ref: types.yaml#/definitions/uint32
-    enum: [ 0, 1, 2 ]
+    enum: [ 0, 1, 2, 3 ]
 
   nonposted-mmio:
     $ref: types.yaml#/definitions/flag
