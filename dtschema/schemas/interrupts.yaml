@@ -25,7 +25,7 @@ properties:
     $ref: types.yaml#/definitions/phandle-array
 dependencies:
   interrupt-names:
-    oneOf:
+    anyOf:
       - required:
           - interrupts
       - required:
