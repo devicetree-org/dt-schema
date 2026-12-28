@@ -29,6 +29,16 @@ patternProperties:
         minItems: 1
         maxItems: 1024
 
+      linux,usable-memory:
+        $ref: types.yaml#/definitions/address
+        minItems: 1
+        maxItems: 1024
+        description:
+          The part of the memory that the kernel may use, in the format of reg.
+          The kernel reads it in place of reg, which still describes the memory
+          that is present. This limits a kernel started with kexec without a
+          change to reg, and it serves boards whose boot loader overwrites reg.
+
       numa-node-id:
         $ref: types.yaml#/definitions/uint32
         description:
